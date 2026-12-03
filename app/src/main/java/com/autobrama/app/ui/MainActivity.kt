@@ -2,6 +2,7 @@ package com.autobrama.app.ui
 
 import android.Manifest
 import com.autobrama.app.connection.RadarBleManager
+import com.autobrama.app.update.UpdatesViewModel
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -50,6 +51,7 @@ import kotlin.math.roundToInt
 class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
+    private val updatesViewModel: UpdatesViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,7 +68,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.surface
                 ) {
-                    AutoBramaScreen(viewModel)
+                    AutoBramaScreen(viewModel, updatesViewModel)
                 }
             }
         }
@@ -77,12 +79,14 @@ class MainActivity : ComponentActivity() {
         // A persisted "on" switch does not imply that Android kept the
         // foreground service alive after an app upgrade or process restart.
         viewModel.recoverMonitoringFromVisibleUi(this)
+        updatesViewModel.checkNow(force = intent.getBooleanExtra("check_updates", false))
+        intent.removeExtra("check_updates")
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AutoBramaScreen(viewModel: MainViewModel) {
+fun AutoBramaScreen(viewModel: MainViewModel, updatesViewModel: UpdatesViewModel) {
     val context = LocalContext.current
     val scrollState = rememberScrollState()
 
@@ -596,6 +600,9 @@ fun AutoBramaScreen(viewModel: MainViewModel) {
                     }
                 }
             }
+
+            // Aktualizacje GitHub: niezależne od monitorowania i GPS.
+            GitHubUpdateCard(updatesViewModel)
 
             // KARTA 3: Konfiguracja 3 niezależnych slotów bram
             Card(

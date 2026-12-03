@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
 import com.autobrama.app.connection.CarConnectionManager
+import com.autobrama.app.update.UpdateScheduler
 
 class AutoBramaApplication : Application() {
 
@@ -13,6 +14,7 @@ class AutoBramaApplication : Application() {
         super.onCreate()
         createNotificationChannels()
         CarConnectionManager.init(this)
+        UpdateScheduler.configure(this)
     }
 
     private fun createNotificationChannels() {

@@ -101,6 +101,12 @@ Jeśli brama została wcześniej obsłużona, jej blokada jest zapisywana na dys
 
 Lista wykrytych urządzeń zachowuje kolejność wykrycia (nowe są dopisywane na końcu), urządzenia bez nazwy są domyślnie ukryte. Status pokazuje, kiedy wybrane urządzenie było ostatnio słyszane.
 
+## Aktualizacje z GitHub Releases (od 1.3.5)
+
+Aplikacja sprawdza **najnowsze stabilne wydanie** w `malcerz/AndroidBrama` przy wejściu na ekran (odstęp co najmniej 6 godzin) i w tle przez WorkManager mniej więcej co 24 godziny, gdy jest Internet. Ustawienie „Sprawdzaj automatycznie” można wyłączyć. Dostępna aktualizacja jest sygnalizowana powiadomieniem Androida, o ile przyznano uprawnienie do powiadomień. Można także nacisnąć **Sprawdź teraz**.
+
+Po naciśnięciu **Pobierz i zainstaluj** AutoBrama pobiera wyłącznie oficjalny, produkcyjny `AndroidBrama-vX.Y.Z.apk` z wydania (pomijając debug/prerelease), weryfikuje SHA-256 zgodny z metadanymi GitHub oraz uruchamia systemowy instalator Androida poprzez prywatny FileProvider. W Androidzie 8+ trzeba jednorazowo dopuścić instalowanie z tego źródła i **potwierdzić każdą instalację**; bez roota i uprawnień systemowych cicha instalacja nie jest dozwolona. Dotychczasowe ustawienia pozostają przy aktualizacji podpisanej **tym samym** kluczem developerskim. Nie usuwaj aplikacji przed aktualizacją. Brak lub błąd sumy kontrolnej blokuje instalację. Komunikacja sieciowa nie uruchamia automatyzacji bramy ani nie wywołuje połączeń telefonicznych.
+
 ## 💾 Eksport i import ustawień
 
 W głównym ekranie wybierz **Eksport JSON**, aby zapisać plik `AndroidBrama-ustawienia.json` przez systemowy wybór dokumentu Android. **Import JSON** pozwala wybrać taki plik, sprawdza jego strukturę i zawartość, a przed zastąpieniem konfiguracji wymaga potwierdzenia.
