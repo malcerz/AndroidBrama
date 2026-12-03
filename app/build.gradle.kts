@@ -11,8 +11,8 @@ android {
         applicationId = "com.autobrama.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.3.4"
+        versionCode = 9
+        versionName = "1.3.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -92,6 +92,9 @@ dependencies {
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
+
+    // Reliable background checks for newer GitHub Releases (Android 8+).
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 
